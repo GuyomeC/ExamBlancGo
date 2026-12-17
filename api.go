@@ -4,6 +4,9 @@ import (
 	"fmt"
 	"net/http"
 
+	"github.com/GuyomeC/ExamBlancGo/application"
+	"github.com/GuyomeC/ExamBlancGo/db"
+	"github.com/GuyomeC/ExamBlancGo/models"
 )
 
 var athletesData []models.Athletes
@@ -21,11 +24,11 @@ func main() {
 
 	db.Connection = db.NewDB()
 
-	http.HandleFunc("GET /athletes", healthCheck)
-	http.HandleFunc("POST /athletes", CreateAthlete)
-	http.HandleFunc("GET /athletes{id}", GetAthleteById)
-	http.HandleFunc("PUT /athletes{id}", UpdateAthlete)
-	http.HandleFunc("DELETE /athletes{id}", GetAthletesById)
+	http.HandleFunc("GET /athletes", application.GetAllAthletes)
+	http.HandleFunc("POST /athletes", application.CreateAthlete)
+	http.HandleFunc("GET /athletes/{id}", application.GetAthletesById)
+	http.HandleFunc("PUT /athletes/{id}" /*UpdateAthlete*/)
+	http.HandleFunc("DELETE /athletes/{id}" /*GetAthletesById*/)
 
 	http.ListenAndServe(":8080", nil)
 }
