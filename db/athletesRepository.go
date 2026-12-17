@@ -71,10 +71,18 @@ func InsertAthlete(athletes models.Athletes) error {
 	return nil
 }
 
-func UpdateAthlete(athletes models.Athletes) error {
-	_, err := Connection.Exec("INSERT INTO athletes.user(id, name, country, age) VALUES (?,?,?,?)",
-		athletes.Id, athletes.Name, athletes.Country, athletes.Age)
+func UpdateAthlete(athlete models.Athletes) error {
+	_, err := Connection.Exec("UPDATE athletes SET name = ?, country = ?, age = ? WHERE id = ?",
+		athlete.Name, athlete.Country, athlete.Age, athlete.Id)
+	if err != nil {
+		return err
+	}
 
+	return nil
+}
+
+func DeleteAthlete(id uuid.UUID) error {
+	_, err := Connection.Exec("DELETE FROM athletes WHERE id = ?", id)
 	if err != nil {
 		return err
 	}

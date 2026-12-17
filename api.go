@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"net/http"
 
 	"github.com/GuyomeC/ExamBlancGo/application"
@@ -9,16 +8,7 @@ import (
 	"github.com/GuyomeC/ExamBlancGo/models"
 )
 
-var athletesData []models.Athletes
-
-func healthCheck(w http.ResponseWriter, r *http.Request) {
-	// err := db.Connection.Ping()
-	// if err != nil {
-	// 	http.Error(w, err.Error(), http.StatusInternalServerError)
-	// 	return
-	// }
-	fmt.Fprintf(w, "ping successful")
-}
+var AthletesData []models.Athletes
 
 func main() {
 
@@ -27,8 +17,8 @@ func main() {
 	http.HandleFunc("GET /athletes", application.GetAllAthletes)
 	http.HandleFunc("POST /athletes", application.CreateAthlete)
 	http.HandleFunc("GET /athletes/{id}", application.GetAthletesById)
-	http.HandleFunc("PUT /athletes/{id}" /*UpdateAthlete*/)
-	http.HandleFunc("DELETE /athletes/{id}" /*GetAthletesById*/)
+	http.HandleFunc("PUT /athletes/{id}", application.UpdateAthlete)
+	http.HandleFunc("DELETE /athletes/{id}", application.DeleteAthlete)
 
 	http.ListenAndServe(":8080", nil)
 }
