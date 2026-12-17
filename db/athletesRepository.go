@@ -10,22 +10,9 @@ import (
 	"github.com/google/uuid"
 )
 
-func GetAthleteByName(name string) (*models.Athletes, error) {
-	var athlete models.Athletes
-	row := Connection.QueryRow("SELECT id, name, country, age FROM user WHERE name = ?", name)
-	err := row.Scan(&athlete.Id, &athlete.Name, &athlete.Country, &athlete.Age)
-	if err != nil {
-		if errors.Is(err, sql.ErrNoRows) {
-			return nil, nil
-		}
-		return nil, fmt.Errorf("GetAthleteByName(db) (name : %s) : %s", name, err.Error())
-	}
-	return &athlete, nil
-}
-
 func GetAthleteById(id uuid.UUID) (*models.Athletes, error) {
 	var athlete models.Athletes
-	row := Connection.QueryRow("SELECT id, name, country, age FROM user WHERE id = ?", id)
+	row := Connection.QueryRow("SELECT id, name, country, age FROM athletes WHERE id = ?", id)
 	err := row.Scan(&athlete.Id, &athlete.Name, &athlete.Country, &athlete.Age)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
@@ -39,7 +26,7 @@ func GetAthleteById(id uuid.UUID) (*models.Athletes, error) {
 func GetAthletesFromData() ([]models.Athletes, error) {
 	var athletes []models.Athletes
 
-	rows, err := Connection.Query("SELECT id, name, country, age FROM athletes.user")
+	rows, err := Connection.Query("SELECT id, name, country, age FROM examblanc.athletes")
 	if err != nil {
 		return nil, err
 	}
@@ -61,7 +48,7 @@ func GetAthletesFromData() ([]models.Athletes, error) {
 }
 
 func InsertAthlete(athletes models.Athletes) error {
-	_, err := Connection.Exec("INSERT INTO athletes.user(id, name, country, age) VALUES (?,?,?,?)",
+	_, err := Connection.Exec("INSERT INTO examblanc.athletes(id, name, country, age) VALUES (?,?,?,?)",
 		athletes.Id, athletes.Name, athletes.Country, athletes.Age)
 
 	if err != nil {

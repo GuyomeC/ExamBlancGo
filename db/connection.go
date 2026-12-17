@@ -13,7 +13,7 @@ const (
 	port     = 3306
 	user     = "root"
 	password = "SQLbase1304!esgi"
-	dbname   = "athletes"
+	dbname   = "examblanc"
 )
 
 var Connection *sql.DB

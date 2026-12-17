@@ -5,10 +5,7 @@ import (
 
 	"github.com/GuyomeC/ExamBlancGo/application"
 	"github.com/GuyomeC/ExamBlancGo/db"
-	"github.com/GuyomeC/ExamBlancGo/models"
 )
-
-var AthletesData []models.Athletes
 
 func main() {
 
@@ -20,5 +17,5 @@ func main() {
 	http.HandleFunc("PUT /athletes/{id}", application.UpdateAthlete)
 	http.HandleFunc("DELETE /athletes/{id}", application.DeleteAthlete)
 
-	http.ListenAndServe(":8080", nil)
+	http.ListenAndServe(":8081", nil)
 }
