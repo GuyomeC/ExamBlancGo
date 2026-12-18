@@ -147,20 +147,18 @@ func CreateMatch(w http.ResponseWriter, r *http.Request) {
 }
 
 func GetJudgeMatches(w http.ResponseWriter, r *http.Request) {
+	current, ok := currentJudge(w, r)
+	if !ok {
+		return
+	}
+
 	judgeId, err := uuid.Parse(r.PathValue("id"))
 	if err != nil {
 		http.Error(w, "Judge id is not a uuid", http.StatusBadRequest)
 		return
 	}
-
-	judge, err := db.GetJudgeById(judgeId)
-	if err != nil {
-		fmt.Println(err.Error())
-		http.Error(w, "Server could not get judge", http.StatusInternalServerError)
-		return
-	}
-	if judge == nil {
-		http.Error(w, "Judge not found", http.StatusNotFound)
+	if current.Id != judgeId.String() {
+		http.Error(w, "You can only see your own matches", http.StatusForbidden)
 		return
 	}
 

@@ -128,19 +128,18 @@ func CreateJudge(w http.ResponseWriter, r *http.Request) {
 }
 
 func DeleteJudge(w http.ResponseWriter, r *http.Request) {
+	current, ok := currentJudge(w, r)
+	if !ok {
+		return
+	}
+
 	id, err := uuid.Parse(r.PathValue("id"))
 	if err != nil {
 		http.Error(w, "Judge id is not a uuid", http.StatusBadRequest)
 		return
 	}
-	existing, err := db.GetJudgeById(id)
-	if err != nil {
-		fmt.Println(err.Error())
-		http.Error(w, "Server could not get judge", http.StatusInternalServerError)
-		return
-	}
-	if existing == nil {
-		http.Error(w, "Judge not found", http.StatusNotFound)
+	if current.Id != id.String() {
+		http.Error(w, "You can only delete your own account", http.StatusForbidden)
 		return
 	}
 

@@ -26,5 +26,7 @@ func main() {
 	http.HandleFunc("GET /judges/{id}/matches", application.GetJudgeMatches)
 	http.HandleFunc("DELETE /matches/{id}", application.DeleteMatch)
 
+	http.HandleFunc("POST /login", application.Login)
+
 	http.ListenAndServe(":8081", nil)
 }
