@@ -26,7 +26,7 @@ func GetAthleteById(id uuid.UUID) (*models.Athletes, error) {
 func GetAthletesFromData() ([]models.Athletes, error) {
 	var athletes []models.Athletes
 
-	rows, err := Connection.Query("SELECT id, name, country, age FROM examblanc.athletes")
+	rows, err := Connection.Query("SELECT id, name, country, age FROM athletes")
 	if err != nil {
 		return nil, err
 	}
@@ -48,7 +48,7 @@ func GetAthletesFromData() ([]models.Athletes, error) {
 }
 
 func InsertAthlete(athletes models.Athletes) error {
-	_, err := Connection.Exec("INSERT INTO examblanc.athletes(id, name, country, age) VALUES (?,?,?,?)",
+	_, err := Connection.Exec("INSERT INTO athletes(id, name, country, age) VALUES (?,?,?,?)",
 		athletes.Id, athletes.Name, athletes.Country, athletes.Age)
 
 	if err != nil {

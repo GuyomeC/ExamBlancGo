@@ -15,7 +15,7 @@ import (
 )
 
 var judgeNameRegex = regexp.MustCompile(`^[^0-9!%*@]{2,50}$`)
-var phoneRegex = regexp.MustCompile(`0^0[0-9]{9}$`)
+var phoneRegex = regexp.MustCompile(`^0[0-9]{9}$`)
 
 func validateJudge(judge models.Judges) []string {
 	var errorsMsg []string
