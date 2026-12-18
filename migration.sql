@@ -15,3 +15,16 @@ CREATE TABLE IF NOT EXISTS judges (
     phone VARCHAR(10) NOT NULL,
     experience_years INT
 );
+
+CREATE TABLE IF NOT EXISTS matches (
+    id CHAR(36) NOT NULL PRIMARY KEY,
+    athlete1_id CHAR(36) NOT NULL,
+    athlete2_id CHAR(36) NOT NULL,
+    judge_id CHAR(36) NOT NULL,
+    date BIGINT NOT NULL,
+    score1 INT NOT NULL,
+    score2 INT NOT NULL,
+    FOREIGN KEY (athlete1_id) REFERENCES athletes(id) ON DELETE CASCADE,
+    FOREIGN KEY (athlete2_id) REFERENCES athletes(id) ON DELETE CASCADE,
+    FOREIGN KEY (judge_id) REFERENCES judges(id) ON DELETE CASCADE
+);
