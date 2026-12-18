@@ -97,6 +97,16 @@ func CreateJudge(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, string(encodedMsg), http.StatusBadRequest)
 		return
 	}
+	existing, err := db.GetJudgeByName(judgeDto.Name)
+	if err != nil {
+		fmt.Println(err.Error())
+		http.Error(w, "Server could not check judge name", http.StatusInternalServerError)
+		return
+	}
+	if existing != nil {
+		http.Error(w, "name must be unique", http.StatusConflict)
+		return
+	}
 
 	judgeDto.Id = uuid.New().String()
 

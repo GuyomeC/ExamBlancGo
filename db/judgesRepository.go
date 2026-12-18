@@ -10,10 +10,23 @@ import (
 	"github.com/google/uuid"
 )
 
+func GetJudgeByName(name string) (*models.Judges, error) {
+	var judge models.Judges
+	row := Connection.QueryRow("SELECT id, name, password, phone, experience_years FROM judges WHERE name = ?", name)
+	err := row.Scan(&judge.Id, &judge.Name, &judge.Password, &judge.Phone, &judge.XPyears)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("GetJudgeByName(db) (name : %s) : %s", name, err.Error())
+	}
+	return &judge, nil
+}
+
 func GetJudgeById(id uuid.UUID) (*models.Judges, error) {
 	var judge models.Judges
-	row := Connection.QueryRow("SELECT id, name, password, phone, experience_years FROM judges WHERE id = ?", id)
-	err := row.Scan(&judge.Id, &judge.Name, &judge.Password, &judge.Phone, &judge.XPyears)
+	row := Connection.QueryRow("SELECT id, name, phone, experience_years FROM judges WHERE id = ?", id)
+	err := row.Scan(&judge.Id, &judge.Name, &judge.Phone, &judge.XPyears)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, nil
