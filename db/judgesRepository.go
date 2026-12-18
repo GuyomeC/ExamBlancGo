@@ -39,7 +39,7 @@ func GetJudgeById(id uuid.UUID) (*models.Judges, error) {
 func GetJudgesFromData() ([]models.Judges, error) {
 	var judges []models.Judges
 
-	rows, err := Connection.Query("SELECT id, name, password, phone, experience_years FROM examblanc.judges")
+	rows, err := Connection.Query("SELECT id, name, phone, experience_years FROM judges")
 	if err != nil {
 		return nil, err
 	}
@@ -47,7 +47,7 @@ func GetJudgesFromData() ([]models.Judges, error) {
 
 	for rows.Next() {
 		var judge models.Judges
-		err = rows.Scan(&judge.Id, &judge.Name, &judge.Password, &judge.Phone, &judge.XPyears)
+		err = rows.Scan(&judge.Id, &judge.Name, &judge.Phone, &judge.XPyears)
 		if err != nil {
 			return nil, err
 		}
@@ -61,7 +61,7 @@ func GetJudgesFromData() ([]models.Judges, error) {
 }
 
 func InsertJudge(judges models.Judges) error {
-	_, err := Connection.Exec("INSERT INTO examblanc.judges(id, name, password, phone, experience_years) VALUES (?,?,?,?,?)",
+	_, err := Connection.Exec("INSERT INTO judges(id, name, password, phone, experience_years) VALUES (?,?,?,?,?)",
 		judges.Id, judges.Name, judges.Password, judges.Phone, judges.XPyears)
 
 	if err != nil {

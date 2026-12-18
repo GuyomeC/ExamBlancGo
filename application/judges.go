@@ -5,14 +5,17 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"strings"
 
 	"github.com/GuyomeC/ExamBlancGo/db"
 	"github.com/GuyomeC/ExamBlancGo/models"
+	"github.com/GuyomeC/ExamBlancGo/utils"
 
 	"github.com/google/uuid"
 )
 
 var judgeNameRegex = regexp.MustCompile(`^[^0-9!%*@]{2,50}$`)
+var phoneRegex = regexp.MustCompile(`0^0[0-9]{9}$`)
 
 func validateJudge(judge models.Judges) []string {
 	var errorsMsg []string
@@ -20,11 +23,14 @@ func validateJudge(judge models.Judges) []string {
 	if !judgeNameRegex.MatchString(judge.Name) {
 		errorsMsg = append(errorsMsg, "name must be 2 to 50 chars, without digits or ! % * @")
 	}
-	if len(judge.Password) < 3 || len(judge.Password) > 50 {
+	if len(judge.Password) < 6 || len(judge.Password) > 50 {
 		errorsMsg = append(errorsMsg, "password must be 6 to 50 chars")
 	}
-	if len(judge.Phone) != 10 {
-		errorsMsg = append(errorsMsg, "phone must be 10 nums")
+	if !strings.ContainsAny(judge.Password, "!+*/") {
+		errorsMsg = append(errorsMsg, "password must contain at least one of ! + * /")
+	}
+	if !phoneRegex.MatchString(judge.Phone) {
+		errorsMsg = append(errorsMsg, "phone must be 10 digits starting with 0")
 	}
 	if judge.XPyears < 0 {
 		errorsMsg = append(errorsMsg, "experience years must be higher than 0")
@@ -109,6 +115,7 @@ func CreateJudge(w http.ResponseWriter, r *http.Request) {
 	}
 
 	judgeDto.Id = uuid.New().String()
+	judgeDto.Password = utils.HashPassword(judgeDto.Password)
 
 	err = db.InsertJudge(judgeDto)
 	if err != nil {
