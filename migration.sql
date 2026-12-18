@@ -1,4 +1,3 @@
-DROP DATABASE examblanc;
 CREATE DATABASE IF NOT EXISTS examblanc;
 USE examblanc;
 
